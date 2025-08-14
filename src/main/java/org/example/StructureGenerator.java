@@ -6,7 +6,7 @@ public class StructureGenerator {
     public static final long MAX_FAMILY = 5;
     public static final Long MAX_VALUE = 1000L;
 
-    public static TreeNode generateStructure(int depth){
+    public static TreeNode generate(int depth){
         if (depth <= 0) throw new IllegalArgumentException("Нулевая глубина не допускается");
         TreeNode root = new TreeNode(getRandomLong(MAX_VALUE));
         addChildren(root, depth);
