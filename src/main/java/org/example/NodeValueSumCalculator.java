@@ -5,16 +5,16 @@ import java.util.List;
 import java.util.concurrent.RecursiveTask;
 
 public class NodeValueSumCalculator extends RecursiveTask<Long> {
-    private Node node;
+    private TreeNode node;
 
-    public NodeValueSumCalculator (Node node){
+    public NodeValueSumCalculator (TreeNode node){
         this.node = node;
     }
     @Override
     protected Long compute() {
         long sum = node.getValue();
         List<NodeValueSumCalculator> taskList = new ArrayList<>();
-        for (Node child : node.getChildren()){
+        for (TreeNode child : node.getChildren()){
             NodeValueSumCalculator task = new NodeValueSumCalculator(child);
             task.fork();
             taskList.add(task);

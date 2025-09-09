@@ -4,25 +4,23 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-public class TreeNode implements Node{
+public class TreeNode{
     private final Long value;
-    private List<Node> children = new ArrayList<>();
+    private List<TreeNode> children = new ArrayList<>();
 
     public TreeNode (Long value){
         this.value = value;
     }
 
-    public boolean addChild(Node node){
+    public boolean addChild(TreeNode node){
         if (node == null) return false;
         return children.add(node);
     }
 
-    @Override
-    public Collection<Node> getChildren() {
+    public Collection<TreeNode> getChildren() {
         return children;
     }
 
-    @Override
     public Long getValue() {
         return value;
     }
