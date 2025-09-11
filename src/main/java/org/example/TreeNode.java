@@ -17,7 +17,7 @@ public class TreeNode{
         return children.add(node);
     }
 
-    public Collection<TreeNode> getChildren() {
+    public List<TreeNode> getChildren() {
         return children;
     }
 

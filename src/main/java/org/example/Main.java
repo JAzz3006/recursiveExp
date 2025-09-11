@@ -10,7 +10,7 @@ public class Main {
         System.out.println(sum);
         Visualiser.printStructure1(root, "", true);
 //        Visualiser.simpleDottedPrint(root,"");
-//        FileSaver.saveIntoFile(root);
+        FileSaver.saveIntoFile(root);
     }
 
 }

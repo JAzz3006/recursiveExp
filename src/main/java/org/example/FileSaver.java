@@ -6,6 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 import java.util.Scanner;
 
 public class FileSaver {
@@ -21,22 +22,25 @@ public class FileSaver {
             path = path.resolve(getFileName());
         }
         try(BufferedWriter writer = Files.newBufferedWriter(path)){
-            recursiveWrite(root, writer, 0);
+            recursiveWrite(root, writer, "", true);
         }catch (IOException e){
             System.out.println("Error while creating a file " + e.getMessage());
             e.printStackTrace();
         }
     }
 
-    public static void recursiveWrite(TreeNode node, BufferedWriter writer, int depth){
+    public static void recursiveWrite(TreeNode node, BufferedWriter writer, String indent, boolean isLast){
         try {
-            writer.write(".".repeat(depth) + node);
+            writer.write(indent + (isLast ? "└──" : "├──") + node);
             writer.newLine();
+
         } catch (IOException e) {
             System.out.println("Error writing into file " + e.getMessage());
         }
-        for (TreeNode n : node.getChildren()){
-            recursiveWrite(n, writer, depth + 1);
+        List<TreeNode> current = node.getChildren();
+        for (int i = 0; i < current.size(); i++){
+            boolean last = (i == current.size() - 1);
+            recursiveWrite(current.get(i), writer, indent + (isLast ? "    " : "│   "), last);
         }
     }
 
