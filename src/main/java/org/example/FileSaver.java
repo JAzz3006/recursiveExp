@@ -6,6 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Scanner;
 
@@ -22,7 +23,7 @@ public class FileSaver {
             path = path.resolve(getFileName());
         }
         try(BufferedWriter writer = Files.newBufferedWriter(path)){
-            recursiveWrite(root, writer, "", true);
+            recursiveWriteIterator(root, writer, "", true);
         }catch (IOException e){
             System.out.println("Error while creating a file " + e.getMessage());
             e.printStackTrace();
@@ -41,6 +42,22 @@ public class FileSaver {
         for (int i = 0; i < current.size(); i++){
             boolean last = (i == current.size() - 1);
             recursiveWrite(current.get(i), writer, indent + (isLast ? "    " : "│   "), last);
+        }
+    }
+
+    public static void recursiveWriteIterator(TreeNode node, BufferedWriter writer, String indent, boolean isLast){
+        try {
+            writer.write(indent + (isLast ? "└──" : "├──") + node);
+            writer.newLine();
+
+        } catch (IOException e) {
+            System.out.println("Error writing into file " + e.getMessage());
+        }
+        Iterator<TreeNode> iterator = node.getChildren().iterator();
+        while (iterator.hasNext()){
+            TreeNode child = iterator.next();
+            boolean last = !iterator.hasNext();
+            recursiveWrite(child, writer, indent + (isLast ? "    " : "│   "), last);
         }
     }
 
